@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberline — a lantern duel of suits &amp; combos</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 6 L86 82 H14 Z' fill='%23ff8a3d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./styles/table.css">
+<link rel="stylesheet" href="./styles/cards.css">
+<link rel="stylesheet" href="./styles/screens.css">
+</head>
+<body>
+<div id="stage" aria-label="Emberline card duel">
+  <div id="felt"></div>
+  <div class="lantern lantern-left"></div>
+  <div class="lantern lantern-right"></div>
+
+  <!-- Keeper (opponent) -->
+  <section id="keeper-panel" class="duelist-panel">
+    <div class="portrait" id="keeper-portrait"></div>
+    <div class="duelist-meta">
+      <div class="duelist-name">THE KEEPER</div>
+      <div class="hp-bar"><div class="hp-fill" id="keeper-hp-fill"></div><span class="hp-text" id="keeper-hp-text"></span></div>
+      <div class="chip-row" id="keeper-chips"></div>
+    </div>
+  </section>
+  <div id="keeper-hand" class="hand-row keeper-hand" aria-label="The Keeper's open hand"></div>
+  <aside id="intent-panel">
+    <div class="intent-title">KEEPER INTENDS</div>
+    <div id="intent-icons"></div>
+    <div id="intent-text"></div>
+  </aside>
+
+  <!-- Middle of the table -->
+  <div id="piles">
+    <div class="pile" id="deck-pile"><div class="pile-card pile-back"></div><span id="deck-count"></span><label>DECK</label></div>
+    <div class="pile" id="discard-pile"><div class="pile-card pile-face" id="discard-top"></div><span id="discard-count"></span><label>DISCARD</label></div>
+  </div>
+  <div id="combo-tracker">
+    <div class="combo-title">YOUR CHAIN</div>
+    <div id="combo-pips"></div>
+    <div id="combo-note">Same suit twice: <b>Resonance +3</b><br>Three suits in a turn: <b>Weave</b> — draw 1, +1 ember</div>
+  </div>
+  <div id="center-slot"></div>
+  <div id="round-banner"></div>
+  <aside id="battle-log"><div class="log-title">DUEL LOG</div><ul id="log-list"></ul></aside>
+
+  <!-- Player -->
+  <section id="player-panel" class="duelist-panel">
+    <div class="portrait" id="player-portrait"></div>
+    <div class="duelist-meta">
+      <div class="duelist-name">YOU · LANTERNBEARER</div>
+      <div class="hp-bar"><div class="hp-fill" id="player-hp-fill"></div><span class="hp-text" id="player-hp-text"></span></div>
+      <div class="chip-row" id="player-chips"></div>
+      <div id="ember-row"></div>
+    </div>
+  </section>
+  <div id="player-hand" class="hand-row player-hand" aria-label="Your hand"></div>
+  <div id="turn-controls">
+    <div id="round-label"></div>
+    <button id="end-turn" type="button">END TURN<span>Space</span></button>
+    <div id="hint-line">Click a card or press 1–8 · M mute · R restart</div>
+  </div>
+  <button id="mute-button" type="button" aria-label="Toggle sound"></button>
+  <div id="fx-layer"></div>
+  <div id="toast"></div>
+
+  <!-- Title screen -->
+  <section id="title-screen" class="screen">
+    <div class="title-lanterns" id="title-lanterns"></div>
+    <h1 id="game-title">EMBERLINE</h1>
+    <p id="game-subtitle">a lantern duel of suits &amp; combos</p>
+    <div id="title-fan"></div>
+    <div id="rules-card">
+      <div class="rule"><b>Open hands.</b> The Keeper plays face-up — you see every card it holds and the glowing ones it means to play. Read the intent, then counter it.</div>
+      <div class="rule"><b>Spend ember</b> to play cards: strike, guard, mend, snuff. Block absorbs damage; thorns bite back.</div>
+      <div class="rule"><b>Chain suits.</b> Same suit twice in a turn is <span class="res">Resonance +3</span>. Three different suits is a <span class="wev">Weave</span>: draw a card and gain an ember.</div>
+      <div class="rule"><b>Snuff the plan.</b> Gale cards tear a card from the Keeper's hand — tear a glowing one and its intent shrinks. First lantern to go dark loses.</div>
+    </div>
+    <div id="difficulty-row" role="group" aria-label="Difficulty">
+      <button type="button" data-difficulty="calm">CALM<span>Keeper 24 ♥</span></button>
+      <button type="button" data-difficulty="duel" class="chosen">DUEL<span>Keeper 32 ♥</span></button>
+      <button type="button" data-difficulty="storm">STORM<span>Keeper 38 ♥ · +1 ember</span></button>
+    </div>
+    <button id="start-button" type="button">LIGHT THE LANTERNS<span>Enter</span></button>
+    <p id="title-keys">Mouse or keys 1–8 to play a card · Space ends your turn · M mute</p>
+  </section>
+
+  <!-- End screen -->
+  <section id="end-screen" class="screen hidden">
+    <div id="end-emblem"></div>
+    <h1 id="end-title"></h1>
+    <p id="end-line"></p>
+    <div id="end-stats"></div>
+    <button id="again-button" type="button">DUEL AGAIN<span>R</span></button>
+    <button id="title-button" type="button">BACK TO TITLE</button>
+  </section>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
